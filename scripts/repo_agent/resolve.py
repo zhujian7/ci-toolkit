@@ -616,14 +616,15 @@ def main() -> int:
                     worktree_remove(workspace, tmp)
             except Exception:  # noqa: BLE001
                 files = []
-            lines = [f"Cherry-pick to `{target}` failed; conflicting files:"] if files else [
-                f"Cherry-pick to `{target}` failed."
-            ]
+            lines = [f"Cherry-pick to `{target}` failed; no cherry-pick PR was created."]
             if files:
+                lines[0] += " Conflicting files:"
                 lines.append("")
                 lines.extend(f"- `{path}`" for path in files)
             lines.append("")
             lines.append(f"Reason: {state}")
+            lines.append("")
+            lines.append(f"Resolve the conflicts manually and cherry-pick onto `{target}` if needed.")
             if run_url_value:
                 lines.append(f"Run: {run_url_value}")
             try:
